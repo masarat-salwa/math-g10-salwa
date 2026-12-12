@@ -113,6 +113,8 @@ MATH.buildBank=function(){
     X.essay.forEach(e=>out.push({l:e.l,u:+e.l[0],type:"rev",q:e.q,a:e.a,src:X.title+" — مقالي ("+e.mk+" درجات)"}));
     X.obj.forEach(o=>{ if(o.type==="tf") out.push({l:o.l,u:+o.l[0],type:"tf",q:o.q,ok:o.ok,src:X.title}); else out.push(Object.assign({u:+o.l[0],src:X.title},o)); });
   });
-  return out;
+  /* إزالة الأسئلة المكررة حرفيًا (السؤال نفسه منقول من نموذج اختبار إلى الدرس) مع الإبقاء على أول ظهور */
+  const seen=new Set();
+  return out.filter(q=>{ const k=q.type+"|"+String(q.q==null?"":q.q).replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim(); if(seen.has(k)) return false; seen.add(k); return true; });
 };
 })();
