@@ -274,3 +274,12 @@ canvas{direction:ltr}
  .tool-card p,.card p{font-size:.86em}
  .brand-text span{display:none}
 }
+
+/* ===== accessibility fixes (audit) ===== */
+.skip-link{position:fixed;top:-80px;inset-inline-start:16px;z-index:200;background:var(--navy);color:#fff;padding:12px 20px;border-radius:10px;font-weight:800;min-height:44px;display:inline-flex;align-items:center;transition:top .2s}
+.skip-link:focus{top:12px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.nav-pills a,.pill-btn,.btn,.tabs button,.revbtn,.tf-row button,.choices button{min-height:44px}
+.nav-pills a,.pill-btn{display:inline-flex;align-items:center}
+input[type=number],input[type=text],input[type=search],select{min-height:44px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.glide{opacity:1!important;transform:none!important}}

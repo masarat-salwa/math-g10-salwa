@@ -1,6 +1,6 @@
 /* ترميز رياضي HTML/CSS خالص — يعمل دون اتصال */
 (function(){
-  const esc=s=>String(s);
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   window.MF={
     m:s=>'<span class="m">'+s+'</span>',
     f:(a,b)=>'<span class="fr"><span>'+a+'</span><span>'+b+'</span></span>',
