@@ -149,3 +149,7 @@ table.lp-table{border-collapse:collapse;width:100%;background:#fff;color:var(--i
  .lp .hero h1{font-size:clamp(28px,8.6vw,36px)}
 }
 .back{display:inline-block;margin-inline-end:10px}
+
+.math-svg{display:block;width:100%;max-width:380px;height:auto;margin:10px auto;background:#fff;border:1px solid #e2ddd2;border-radius:12px;direction:ltr}
+.math-svg.math-nl{max-width:400px}
+.fr{direction:ltr;unicode-bidi:isolate}
